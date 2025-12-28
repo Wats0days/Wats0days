@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wats0days</title>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'UnifrakturMaguntia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Snowfall Container */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            user-select: none;
+            z-index: -1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        /* Profile Elements */
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            filter: grayscale(100%) brightness(1.2);
+            margin-bottom: 10px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 10px 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .symbols {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        .location {
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 30px;
+            text-transform: lowercase;
+        }
+
+        /* Social Icons */
+        .social-links {
+            display: flex;
+            gap: 25px;
+            font-size: 1.8rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.3s, filter 0.3s;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 1));
+        }
+
+        .view-count {
+            margin-top: 40px;
+            font-family: sans-serif;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="snow-container"></div>
+
+    <img src="Wats_html_profile.jpg" alt="Profile" class="profile-img">
+
+    <h1>Wats</h1>
+
+    <div class="symbols">💎 ⭐</div>
+    
+    <div class="symbols">💸 ⭐</div>
+
+    <div class="location">
+        <i class="fas fa-map-marker-alt"></i> cavalllion
+    </div>
+
+    <div class="social-links">
+        <a href="https://twitter.com/wats" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://github.com/Wats0days" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/wats" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/wats0days" target="_blank"><i class="fab fa-instagram"></i></a>
+
+    </div>
+
+    <script>
+        // Simple Snowfall Script
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.innerHTML = '●';
+            snow.classList.add('snowflake');
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.opacity = Math.random();
+            snow.style.fontSize = Math.random() * 10 + 5 + 'px';
+            snow.style.animationDuration = Math.random() * 3 + 2 + 's';
+            
+            document.getElementById('snow-container').appendChild(snow);
+
+            setTimeout(() => {
+                snow.remove();
+            }, 5000);
+        }
+
+        setInterval(createSnowflake, 100);
+    </script>
+</body>
+</html>
